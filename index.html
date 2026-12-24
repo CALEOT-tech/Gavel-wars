@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1efe8" />
+    <meta
+      name="description"
+      content="Bid on companies, respond to sector news, and manage a portfolio in this eight-round browser strategy game."
+    />
+    <title>Gavel Wars — Company Auction Game</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game">Skip to game</a>
+    <div class="app-shell">
+      <header class="sitebar">
+        <a class="brand" href="./" aria-label="Gavel Wars home">
+          <span class="brand-mark" aria-hidden="true">GW</span>
+          <span class="brand-copy">
+            <strong>GAVEL WARS</strong>
+            <span>A RELMTECH MARKET GAME</span>
+          </span>
+        </a>
+        <div class="sitebar-meta">
+          <span class="simulation-badge"><span></span> SIMULATED MARKET</span>
+          <span class="best-score">BEST <strong id="top-best">—</strong></span>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+          >
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="game" tabindex="-1">
+        <div id="app" aria-live="polite"></div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Gavel Wars <span aria-hidden="true">/</span> An auction game by Relmtech</span>
+        <span>Simulated money only. When enabled, anonymous analytics records final place and play time, not player names.</span>
+      </footer>
+    </div>
+  </body>
+</html>
