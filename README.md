@@ -38,11 +38,18 @@ When Umami is configured, the game sends one `season_completed` analytics event 
 
 ## Deploy
 
-Push the source to a GitHub repository, then in Render create a **Static Site** connected to that repository. Set the build command to `npm ci && npm run build` and the publish directory to `dist`. No start command or custom domain is needed; Render provides an `onrender.com` URL.
+This project is configured as a Cloudflare Worker serving Vite's static build from `dist/` via `wrangler.jsonc`.
+
+- Build command: `npm ci && npm run build`
+- Deploy command: `npx wrangler deploy`
+- Preview command: `npx wrangler dev`
+- Build environment variable: `VITE_UMAMI_WEBSITE_ID`
+
+For local Wrangler preview, first run `npm run build`, then `npx wrangler dev`.
 
 ### Measuring completed games
 
-1. The Umami Cloud website `Gavel Wars` is currently registered for `gavelwars.onrender.com`. After Render assigns the final hostname, update the website domain in Umami if it differs.
-2. In the Render Static Site settings, add the environment variable `VITE_UMAMI_WEBSITE_ID` with the website ID, then redeploy.
+1. In Cloudflare Workers Builds settings, add the build environment variable `VITE_UMAMI_WEBSITE_ID` with the Umami website ID, then deploy.
+2. After deployment, update the Umami website domain to the Worker hostname ending in `.workers.dev`. It is currently registered for the previous Render hostname.
 
 The Umami website ID is a public identifier, not a secret. A local `.env` is already set up and ignored by Git; `.env.example` is a blank template for other environments. If you do not configure an ID, the game works normally without analytics. The game's personal scores remain local to each browser; this analytics event is only for aggregate completion, rank, and duration reporting.

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "gavel-wars",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist/"
+  },
+  "routes": [
+    {
+      "pattern": "gavel-wars.3a-rem.com",
+      "custom_domain": true
+    }
+  ]
+}
